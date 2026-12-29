@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://congty-ideco.github.io/tuyendung/sitemap.xml

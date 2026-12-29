@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://congty-ideco.github.io/tuyendung/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/ideco-logo.png</image:loc>
+      <image:title>Logo cong ty IDECO</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/apigen.jpg</image:loc>
+      <image:title>UVS Apigen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/raskee.jpg</image:loc>
+      <image:title>UVS Raskee</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/nail-care.jpg</image:loc>
+      <image:title>UVS Nail Care</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/oral-ulcer.jpg</image:loc>
+      <image:title>UVS Oral Ulcer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/silicone-gel.jpg</image:loc>
+      <image:title>UVS Silicone Gel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/garcinar.jpg</image:loc>
+      <image:title>UVS Garcinar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/fadescar.jpg</image:loc>
+      <image:title>UVS FadeScar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/cremelas.jpg</image:loc>
+      <image:title>UVS Cremelas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://congty-ideco.github.io/tuyendung/assets/hamifa.jpg</image:loc>
+      <image:title>Hamifa Wash Black</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -1,0 +1,33 @@
+HUONG DAN DANG TRANG TUYEN DUNG IDECO LEN GITHUB PAGES
+======================================================
+
+1. Giai nen file ZIP nay, duoc index.html, sitemap.xml, robots.txt
+   va thu muc assets/ (logo IDECO + anh 9 san pham).
+2. Mo repo "tuyendung" tren GitHub (tai khoan congty-ideco),
+   bam Add file -> Upload files.
+3. Keo tha index.html, sitemap.xml, robots.txt va ca thu muc
+   assets vao, roi bam Commit changes. Thu muc assets phai nam
+   cung cap voi index.html thi anh san pham moi hien.
+4. Vao Settings -> Pages, chon nhanh main, thu muc / (root),
+   bam Save (neu chua bat).
+5. Cho 1-2 phut roi mo https://congty-ideco.github.io/tuyendung/
+   de kiem tra du 9 anh san pham.
+6. SEO: 3 tu khoa chinh la tuyen dung trinh duoc vien Tan Phu,
+   IDECO, phu trach kinh doanh duoc. Trang da co tieu de, mo
+   ta, canonical, Open Graph va
+   du lieu JobPosting cho Google Jobs. De Google tim thay trang
+   nhanh hon, vao Google Search Console, them thuoc tinh
+   https://congty-ideco.github.io/tuyendung/ roi gui sitemap
+   https://congty-ideco.github.io/tuyendung/sitemap.xml
+
+Noi dung tuyen dung, san pham, anh cong ty va ho so ung vien
+dong bo qua Firebase Realtime (du an thunghiem-eeb1f), sua trong
+muc Quan tri o may nao cung cap nhat cho moi may.
+Email tuyen dung: idecotuyendung2021@gmail.com
+Ung vien nop ho so la email kem file CV tu gui ve email tuyen
+dung qua FormSubmit, dong thoi luu vao Firebase de xem trong
+Quan tri (co trang thai gui email va nut gui lai neu loi).
+Lan nop dau tien, FormSubmit gui email kich hoat toi hop thu
+tuyen dung: kiem tra ca Spam, mo email do bam Activate Form
+mot lan, roi vao Quan tri > Ho so ung vien bam Gui lai email
+kem CV o ho so vua nop de xac nhan email kem CV da toi.
