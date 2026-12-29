@@ -249,7 +249,10 @@ svg.ic{flex-shrink:0}
    Muse, máy nào mở trang cũng thấy nội dung mới nhất theo thời gian thực.
    Hồ sơ ứng viên + CV lưu ở node idecoRecruitment/applications để xem trong
    Quản trị, đồng thời tự gửi email kèm file CV về email tuyển dụng qua dịch
-   vụ FormSubmit (multipart/form-data, trường "attachment"); trạng thái gửi
+   vụ FormSubmit bằng form POST multipart/form-data chuẩn (trường
+   "attachment", gửi qua iframe ẩn để ứng viên không rời trang — KHÔNG dùng
+   endpoint /ajax/ vì endpoint đó chỉ dành cho dữ liệu JSON, không kèm được
+   file và trình duyệt chặn đọc phản hồi); trạng thái gửi
    email lưu kèm hồ sơ để Quản trị xem và gửi lại khi lỗi. Tin đang ẩn (bản
    nháp) lưu ở node idecoRecruitment/drafts.
    Mật khẩu quản trị kiểm tra ngay trên trình duyệt (so mã băm SHA-256). */
@@ -282,13 +285,17 @@ var APPLICATION_PUBLIC_KEY_JWK = {"alg":"RSA-OAEP-256","kty":"RSA","n":"75sbDX3a
 var ENCRYPTED_PRIVATE_KEY = {"salt":"0ecAyaFlsq/5fFEp+g6Oxw==","iv":"x0gP9gZFx/hkN1sa","data":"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"};
 var PRIVATE_KEY_URL = DB + "/idecoRecruitment/adminPrivateKey.json";
 var RECRUITMENT_EMAIL = "idecotuyendung2021@gmail.com";
-/* Dịch vụ gửi email cho bản tĩnh: FormSubmit nhận multipart/form-data gồm
-   thông tin ứng viên + file CV ở trường "attachment" (tối đa 10 MB) rồi gửi
-   email kèm đính kèm về email tuyển dụng, Reply-To là email ứng viên. Lần
-   gửi đầu tiên tới một địa chỉ, FormSubmit gửi email kích hoạt tới địa chỉ
-   đó; chủ hộp thư bấm "Activate Form" một lần thì các hồ sơ sau mới được
-   chuyển tiếp kèm CV. */
-var EMAIL_SERVICE_URL = "https://formsubmit.co/ajax/";
+/* Dịch vụ gửi email cho bản tĩnh: FormSubmit nhận form POST
+   multipart/form-data gồm thông tin ứng viên + file CV ở trường
+   "attachment" (tối đa 10 MB) rồi gửi email kèm đính kèm về email tuyển
+   dụng, Reply-To là email ứng viên. Địa chỉ nhận viết thẳng sau
+   formsubmit.co/ (không mã hóa dấu @, không dùng /ajax/ — endpoint AJAX
+   chỉ dành cho JSON, gửi file qua đó trình duyệt báo không kết nối được).
+   Lần gửi đầu tiên tới một địa chỉ, FormSubmit chưa chuyển tiếp hồ sơ mà
+   gửi email kích hoạt tới địa chỉ đó; chủ hộp thư bấm "Activate Form" một
+   lần, rồi bấm "Gửi lại email kèm CV" trong Quản trị (file CV không được
+   FormSubmit giữ lại chờ kích hoạt) thì email kèm CV mới tới hộp thư. */
+var EMAIL_FORM_ACTION = "https://formsubmit.co/" + RECRUITMENT_EMAIL;
 var COMPANY_ADDRESS = "003 Carillon 5, 262/3 Lũy Bán Bích, P. Tân Phú, TP. Hồ Chí Minh";
 var COMPANY_TAX_CODE = "0310280621";
 var ASSET_FILES = ["ideco-logo.png","apigen.jpg","raskee.jpg","nail-care.jpg","oral-ulcer.jpg",
@@ -947,50 +954,121 @@ function applyError(msg) {
 /* Địa chỉ nhận CV cố định trong mã trang, không lấy từ nội dung Firebase,
    để hồ sơ kèm CV luôn về đúng hộp thư tuyển dụng IDECO. */
 function recruitmentEmail() { return RECRUITMENT_EMAIL; }
+/* Các trường gửi cho FormSubmit. Ngoài nhãn tiếng Việt để email dễ đọc,
+   bắt buộc có trường "email" (email ứng viên) thì _replyto mới hoạt động,
+   và "_next" trỏ về trang tuyển dụng kèm dấu hiệu da-gui-ho-so=1: khi
+   FormSubmit đã kích hoạt và chuyển tiếp xong, nó chuyển hướng iframe ẩn
+   về địa chỉ này (cùng tên miền congty-ideco.github.io nên trang đọc được
+   và xác nhận đã gửi); khi chưa kích hoạt, iframe dừng ở trang kích hoạt
+   của FormSubmit và trạng thái là "submitted" để Quản trị nhắc kiểm tra
+   hộp thư, bấm Activate Form rồi gửi lại. */
+function emailFormFields(app) {
+  return [
+    ["_subject", "[Ứng tuyển IDECO] " + app.jobTitle + " - " + app.name],
+    ["_replyto", app.email],
+    ["_template", "table"],
+    ["_captcha", "false"],
+    ["_url", CANONICAL_URL],
+    ["_next", CANONICAL_URL + "?da-gui-ho-so=1"],
+    ["_honey", ""],
+    ["name", app.name],
+    ["email", app.email],
+    ["Vị trí ứng tuyển", app.jobTitle],
+    ["Họ tên ứng viên", app.name],
+    ["Email người gửi", app.email],
+    ["Số điện thoại", app.phone || "(không ghi)"],
+    ["Lời nhắn", app.message || "(không ghi)"]
+  ];
+}
+function submittedEmailResult(to) {
+  return { ok: false, status: "submitted",
+    error: "Hồ sơ kèm CV đã gửi tới FormSubmit nhưng trang chưa xác nhận được email đã vào hộp thư " + to +
+      ". Nếu đây là lần gửi đầu tiên, FormSubmit gửi email kích hoạt tới hộp thư đó (kiểm tra cả Spam) — " +
+      "bấm Activate Form một lần rồi bấm “Gửi lại email kèm CV” để email kèm CV được chuyển tiếp. " +
+      "Hồ sơ và CV vẫn đã lưu trong Quản trị." };
+}
+function failedEmailResult() {
+  return { ok: false, status: "failed",
+    error: "Chưa kết nối được dịch vụ gửi email (mạng chậm hoặc bị chặn). Hồ sơ và CV vẫn đã lưu trong Quản trị, bấm “Gửi lại email kèm CV” để thử lại." };
+}
+/* Đường dự phòng cho trình duyệt không gắn được file vào form ẩn:
+   fetch POST multipart tới cùng địa chỉ form của FormSubmit với
+   mode "no-cors" (không đặt header lạ nên không bị chặn CORS; phản hồi
+   mờ nên chỉ biết đã gửi tới FormSubmit, chưa xác nhận vào hộp thư). */
+function sendApplicationEmailViaFetch(app, file, to) {
+  var form = new FormData();
+  emailFormFields(app).forEach(function (pair) { form.append(pair[0], pair[1]); });
+  form.append("attachment", file, file.name);
+  return fetch(EMAIL_FORM_ACTION, { method: "POST", body: form, mode: "no-cors" })
+    .then(function () { return submittedEmailResult(to); })
+    .catch(function () { return failedEmailResult(); });
+}
 function sendApplicationEmail(app, file) {
   var to = recruitmentEmail();
-  var form = new FormData();
-  form.append("_subject", "[Ứng tuyển IDECO] " + app.jobTitle + " - " + app.name);
-  form.append("_replyto", app.email);
-  form.append("_template", "table");
-  form.append("_captcha", "false");
-  form.append("_url", CANONICAL_URL);
-  form.append("Vị trí ứng tuyển", app.jobTitle);
-  form.append("Họ tên ứng viên", app.name);
-  form.append("Email người gửi", app.email);
-  form.append("Số điện thoại", app.phone || "(không ghi)");
-  form.append("Lời nhắn", app.message || "(không ghi)");
-  form.append("attachment", file, file.name);
-  var controller = window.AbortController ? new AbortController() : null;
-  var timer = controller ? setTimeout(function () { controller.abort(); }, 60000) : null;
-  return fetch(EMAIL_SERVICE_URL + encodeURIComponent(to), {
-    method: "POST",
-    headers: { "Accept": "application/json" },
-    body: form,
-    signal: controller ? controller.signal : undefined
-  }).then(function (res) {
-    return res.text().then(function (text) {
-      var data = null;
-      try { data = JSON.parse(text); } catch (e) { /* dịch vụ trả HTML khi lỗi */ }
-      var message = data && data.message ? String(data.message) : "";
-      if (/activ/i.test(message)) {
-        return { ok: false, status: "needs_activation",
-          error: "Email tuyển dụng chưa kích hoạt nhận hồ sơ tự động. Chủ hộp thư " + to +
-            " cần mở email của FormSubmit (kiểm tra cả thư mục Spam) và bấm Activate Form một lần, rồi gửi lại hồ sơ này trong Quản trị." };
-      }
-      var success = data && (data.success === true || data.success === "true");
-      if (res.ok && success) return { ok: true, status: "sent", error: "" };
-      return { ok: false, status: "failed",
-        error: message || ("Dịch vụ gửi email trả về lỗi " + res.status + ".") };
+  return new Promise(function (resolve) {
+    var done = false, submitted = false, timer = null;
+    var frame = document.createElement("iframe");
+    var frameName = "ideco-email-frame-" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
+    frame.name = frameName;
+    frame.title = "Gửi email kèm CV";
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    frame.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = EMAIL_FORM_ACTION;
+    form.enctype = "multipart/form-data";
+    form.acceptCharset = "UTF-8";
+    form.target = frameName;
+    form.style.display = "none";
+    emailFormFields(app).forEach(function (pair) {
+      var input = document.createElement("input");
+      input.type = pair[0] === "_honey" ? "text" : "hidden";
+      input.name = pair[0];
+      input.value = pair[1];
+      if (pair[0] === "_honey") input.style.display = "none";
+      form.appendChild(input);
     });
-  }).catch(function () {
-    return { ok: false, status: "failed",
-      error: "Chưa kết nối được dịch vụ gửi email (mạng chậm hoặc bị chặn). Hồ sơ và CV vẫn đã lưu trong Quản trị." };
-  }).then(function (result) {
-    if (timer) clearTimeout(timer);
-    result.to = to;
-    result.at = new Date().toISOString();
-    return result;
+    var fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.name = "attachment";
+    form.appendChild(fileInput);
+    function finish(result) {
+      if (done) return;
+      done = true;
+      if (timer) clearTimeout(timer);
+      setTimeout(function () { form.remove(); frame.remove(); }, 0);
+      result.to = to;
+      result.at = new Date().toISOString();
+      resolve(result);
+    }
+    try {
+      var transfer = new DataTransfer();
+      transfer.items.add(file);
+      fileInput.files = transfer.files;
+      if (!fileInput.files || fileInput.files.length !== 1) throw new Error("no-file");
+    } catch (e) {
+      sendApplicationEmailViaFetch(app, file, to).then(finish);
+      return;
+    }
+    /* Lần load đầu là iframe trống: lúc đó mới submit form. Lần load sau
+       là phản hồi của FormSubmit (trang kích hoạt, hoặc chuyển hướng về
+       _next khi đã gửi xong). */
+    frame.addEventListener("load", function () {
+      if (!submitted) {
+        submitted = true;
+        try { form.submit(); } catch (e) { finish(failedEmailResult()); }
+        return;
+      }
+      var confirmed = false;
+      try {
+        confirmed = frame.contentWindow.location.href.indexOf("da-gui-ho-so=1") !== -1;
+      } catch (e) { confirmed = false; }
+      finish(confirmed ? { ok: true, status: "sent", error: "" } : submittedEmailResult(to));
+    });
+    timer = setTimeout(function () { finish(failedEmailResult()); }, 90000);
+    document.body.appendChild(frame);
+    document.body.appendChild(form);
   });
 }
 function updateApplicationEmailStatus(key, result, attempts) {
@@ -1022,6 +1100,16 @@ function showApplicationResult(app, result) {
       "<p>Email ứng tuyển kèm file CV <strong>" + esc(app.cvName) + "</strong> đã tự gửi về bộ phận tuyển dụng IDECO (" +
       esc(to) + "). Chúng tôi sẽ liên hệ lại qua email <strong>" + esc(app.email) + "</strong> nếu hồ sơ phù hợp.</p>" +
       '<div class="row"><button type="button" class="btn accent" data-action="close-modal">Đóng</button></div>';
+  } else if (result.status === "submitted") {
+    inner = icon("mail", 52) + "<h4>Hồ sơ đã lưu, đang chờ xác nhận email</h4>" +
+      "<p>Hồ sơ và file CV <strong>" + esc(app.cvName) + "</strong> của bạn đã lưu vào hệ thống tuyển dụng IDECO và đã gửi tới FormSubmit, " +
+      "nhưng trang chưa xác nhận được email kèm CV đã vào hộp thư " + esc(to) + ". Bộ phận tuyển dụng vẫn xem và tải được CV của bạn trong Quản trị, " +
+      "và sẽ liên hệ lại qua email <strong>" + esc(app.email) + "</strong> nếu hồ sơ phù hợp.</p>" +
+      '<p class="hint-text" style="margin-top:.75rem;text-align:left">Nếu đây là lần gửi đầu tiên, FormSubmit sẽ gửi một email kích hoạt tới ' +
+      esc(to) + " (kiểm tra cả Spam): chủ hộp thư bấm <strong>Activate Form</strong> một lần, rồi bấm “Gửi lại email kèm CV” ở dưới để email kèm CV được chuyển tiếp vào hộp thư.</p>" +
+      '<div class="row"><button type="button" class="btn amber" data-action="retry-email">' +
+      icon("send", 16) + "Gửi lại email kèm CV</button>" +
+      '<button type="button" class="btn alt" data-action="close-modal">Đóng</button></div>';
   } else {
     inner = icon("mail", 52) + "<h4>Hồ sơ đã lưu, email chưa gửi được</h4>" +
       "<p>Hồ sơ và file CV <strong>" + esc(app.cvName) + "</strong> của bạn đã lưu vào hệ thống tuyển dụng IDECO, " +
@@ -1201,8 +1289,9 @@ function adminApplicationsHtml() {
   }
   var note = '<p class="hint-text" style="margin-top:1rem">Ứng viên nộp hồ sơ là email kèm file CV tự gửi về ' +
     esc(recruitmentEmail()) + ' và hồ sơ được mã hóa lưu lên Firebase; chỉ khi vào Quản trị đúng mật khẩu mới giải mã xem được tại đây. ' +
-    "Lần gửi đầu tiên, FormSubmit gửi một email kích hoạt tới hộp thư tuyển dụng — chú mở email đó (kiểm tra cả Spam) bấm <strong>Activate Form</strong> một lần, " +
-    "sau đó bấm “Gửi lại email kèm CV” ở hồ sơ nào đang báo chưa gửi/chờ kích hoạt.</p>";
+    "Lần gửi đầu tiên, FormSubmit chưa chuyển tiếp hồ sơ mà gửi một email kích hoạt tới hộp thư tuyển dụng — chú mở email đó (kiểm tra cả Spam) bấm <strong>Activate Form</strong> một lần, " +
+    "sau đó bấm “Gửi lại email kèm CV” ở hồ sơ đang báo “Đã gửi tới FormSubmit”/chưa gửi, vì file CV không được FormSubmit giữ lại chờ kích hoạt. " +
+    "Huy hiệu “Đã gửi email kèm CV” là khi trang đã xác nhận FormSubmit chuyển tiếp xong.</p>";
   if (!admin.applications.length) {
     return note + '<p class="empty">Chưa có hồ sơ ứng viên nào nộp qua trang. Khi ứng viên bấm “Ứng tuyển ngay” và đính kèm CV, hồ sơ sẽ hiện ở đây kèm file CV để xem/tải về.</p>';
   }
@@ -1214,6 +1303,9 @@ function adminApplicationsHtml() {
       emailBadge = '<span class="badge">Đã gửi email kèm CV</span>';
       if (a.emailSentAt) emailDetail = "Email kèm CV đã gửi về " + (a.emailTo || recruitmentEmail()) +
         " lúc " + new Date(a.emailSentAt).toLocaleString("vi-VN") + ".";
+    } else if (a.emailStatus === "submitted") {
+      emailBadge = '<span class="badge warn">Đã gửi tới FormSubmit — kiểm tra hộp thư/kích hoạt</span>';
+      emailDetail = a.emailError || "Hồ sơ kèm CV đã gửi tới FormSubmit. Kiểm tra hộp thư tuyển dụng (cả Spam); nếu chưa thấy email kèm CV, bấm Activate Form trong email kích hoạt của FormSubmit rồi bấm “Gửi lại email kèm CV” ở dưới.";
     } else if (a.emailStatus === "needs_activation") {
       emailBadge = '<span class="badge warn">Chờ kích hoạt email</span>';
       emailDetail = a.emailError || "Hộp thư tuyển dụng chưa bấm Activate Form trong email của FormSubmit.";
@@ -1317,7 +1409,7 @@ function adminSettingsHtml() {
     '<div class="field"><label for="setNewPassword">Đổi mật khẩu quản trị (để trống nếu giữ nguyên)</label>' +
     '<input class="input" id="setNewPassword" type="password" autocomplete="new-password" /></div>' +
     "</div>" +
-    '<p class="hint-text" style="margin-top:.75rem">Email tuyển dụng ở trên là địa chỉ liên hệ hiển thị trên trang. Email kèm CV tự động luôn gửi cố định về ' + RECRUITMENT_EMAIL + ' (khóa trong mã trang), lần nộp đầu tiên FormSubmit gửi email kích hoạt tới hộp thư này, cần bấm Activate Form một lần thì hồ sơ mới được chuyển tiếp kèm CV.</p>' +
+    '<p class="hint-text" style="margin-top:.75rem">Email tuyển dụng ở trên là địa chỉ liên hệ hiển thị trên trang. Email kèm CV tự động luôn gửi cố định về ' + RECRUITMENT_EMAIL + ' (khóa trong mã trang), lần nộp đầu tiên FormSubmit gửi email kích hoạt tới hộp thư này, cần bấm Activate Form một lần rồi gửi lại hồ sơ trong Quản trị thì email kèm CV mới được chuyển tiếp.</p>' +
     '<p class="hint-text" style="margin-top:.5rem">Đổi mật khẩu tại đây áp dụng cho bản GitHub Pages này. Nếu còn dùng bản Muse, hãy đổi ở đó cùng một mật khẩu để hai bản tiếp tục đồng bộ nội dung qua Firebase.</p>' +
     '<button type="submit" class="btn accent" style="margin-top:1rem" ' + (admin.busy ? "disabled" : "") + ">" +
     icon("save", 17) + "Lưu cài đặt</button></form>";
@@ -1339,7 +1431,7 @@ function adminGithubHtml() {
     "<li>Để Google tìm thấy trang nhanh hơn, vào <strong>Google Search Console</strong>, thêm thuộc tính <code>https://congty-ideco.github.io/tuyendung/</code> rồi gửi sitemap <code>https://congty-ideco.github.io/tuyendung/sitemap.xml</code>.</li></ol>" +
     '<p class="hint-text" style="margin-top:.75rem">Ứng viên bấm “Ứng tuyển ngay”, nhập họ tên, email người gửi, số điện thoại và đính kèm CV là hồ sơ tự gửi email kèm file CV về ' +
     esc(recruitmentEmail()) + ' qua FormSubmit, đồng thời mã hóa lưu vào Firebase để xem trong mục “Hồ sơ ứng viên” của Quản trị, nơi hiện trạng thái gửi email và có nút gửi lại nếu lỗi. ' +
-    "Lần nộp đầu tiên sau khi đăng bản này, chú kiểm tra hộp thư tuyển dụng (cả Spam), mở email của FormSubmit bấm <strong>Activate Form</strong> một lần rồi nộp thử lại một hồ sơ để xác nhận email kèm CV đã tới.</p></div>";
+    "Lần nộp đầu tiên sau khi đăng bản này, chú kiểm tra hộp thư tuyển dụng (cả Spam), mở email của FormSubmit bấm <strong>Activate Form</strong> một lần, rồi vào Quản trị &gt; Hồ sơ ứng viên bấm “Gửi lại email kèm CV” ở hồ sơ vừa nộp để xác nhận email kèm CV đã tới.</p></div>";
 }
 /* ---------------- Thao tác quản trị ---------------- */
 function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
@@ -1591,9 +1683,10 @@ function downloadGithubZip() {
     "Ung vien nop ho so la email kem file CV tu gui ve email tuyen\n" +
     "dung qua FormSubmit, dong thoi luu vao Firebase de xem trong\n" +
     "Quan tri (co trang thai gui email va nut gui lai neu loi).\n" +
-    "Lan nop dau tien, kiem tra hop thu tuyen dung (ca Spam), mo\n" +
-    "email cua FormSubmit bam Activate Form mot lan, roi nop thu\n" +
-    "lai mot ho so de xac nhan email kem CV da toi.\n";
+    "Lan nop dau tien, FormSubmit gui email kich hoat toi hop thu\n" +
+    "tuyen dung: kiem tra ca Spam, mo email do bam Activate Form\n" +
+    "mot lan, roi vao Quan tri > Ho so ung vien bam Gui lai email\n" +
+    "kem CV o ho so vua nop de xac nhan email kem CV da toi.\n";
   var sitemapImages = [
     ["ideco-logo.png", "Logo cong ty IDECO"], ["apigen.jpg", "UVS Apigen"],
     ["raskee.jpg", "UVS Raskee"], ["nail-care.jpg", "UVS Nail Care"],
@@ -1727,6 +1820,9 @@ document.addEventListener("click", function (event) {
         admin.resendingKey = null;
         if (result.ok) {
           admin.notice = "Đã gửi lại email kèm CV của " + target.name + " về " + result.to + ".";
+        } else if (result.status === "submitted") {
+          admin.notice = "Đã gửi lại hồ sơ kèm CV của " + target.name + " tới FormSubmit. Kiểm tra hộp thư " + result.to +
+            " (cả Spam); nếu chưa thấy email kèm CV, bấm Activate Form trong email kích hoạt của FormSubmit rồi bấm gửi lại một lần nữa.";
         } else {
           admin.error = "Chưa gửi được email kèm CV của " + target.name + ": " + result.error;
         }
